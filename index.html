@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotForge - Premium Discord Bots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.4);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(238, 90, 36, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Bot Showcase */
+        .bot-showcase {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .bot-showcase h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .bot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .bot-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .bot-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .bot-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .bot-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .bot-card p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .bot-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .bot-features li {
+            padding: 0.3rem 0;
+            opacity: 0.8;
+        }
+
+        .bot-features li:before {
+            content: "✓ ";
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4ade80;
+            margin-bottom: 1rem;
+        }
+
+        .buy-button {
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #fff;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .contact-form button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features h2,
+            .bot-showcase h2,
+            .contact h2 {
+                font-size: 2rem;
+            }
+
+            .bot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🎮 Kirbs Bot's</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#bots">Bots</a></li>
+                <li><a href="https://discord.gg/wZQQhJ7yZR" target="_blank">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Premium Gaming & RP Bots</h1>
+            <p>Professional Discord bots for FiveM, Roblox RP servers, and custom gaming communities</p>
+            <a href="#bots" class="cta-button">Browse Bots</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Choose Our Gaming Bots?</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🚗</span>
+                    <h3>FiveM Integration Specialists</h3>
+                    <p>Deep integration with FiveM servers including real-time player data, economy systems, and character management for professional RP communities.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🏢</span>
+                    <h3>Roblox RP Community Experts</h3>
+                    <p>Specialized Roblox RP bots with game integration, character applications, event management, and community ranking systems.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🎁</span>
+                    <h3>Exclusive Server Owner Discounts</h3>
+                    <p>Special pricing for established server owners including multi-server licenses, 50% discounts, and priority support packages.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">📋</span>
+                    <h3>Portfolio of Successful RP Servers</h3>
+                    <p>Trusted by 500+ active FiveM and Roblox RP servers with 1M+ happy users and 99.9% uptime guarantee.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">🔧</span>
+                    <h3>24/7 Expert Support</h3>
+                    <p>Dedicated support team familiar with RP server mechanics, game integration, and community management needs.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon">💎</span>
+                    <h3>Professional Grade Quality</h3>
+                    <p>Enterprise-level bots built specifically for gaming communities with advanced features and reliable performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bots" class="bot-showcase">
+        <div class="container">
+            <h2>Featured Gaming Bots</h2>
+            <div class="bot-grid">
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">🚗</div>
+                    <h3>FiveM RP Master</h3>
+                    <p>Complete FiveM roleplay server integration with real-time player data, economy management, and character tracking.</p>
+                    <ul class="bot-features">
+                        <li>Real-time Server Status</li>
+                        <li>Player Character Management</li>
+                        <li>Economy & Banking System</li>
+                        <li>Job & Faction Tracking</li>
+                        <li>Vehicle & Property Logs</li>
+                        <li>Whitelist Management</li>
+                    </ul>
+                    <div class="price">£1</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">Get This Bot</a>
+                </div>
+
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">🏢</div>
+                    <h3>Roblox RP Central</h3>
+                    <p>Professional Roblox RP community bot with game integration, advanced roleplay features, and member management.</p>
+                    <ul class="bot-features">
+                        <li>Roblox Game Integration</li>
+                        <li>Character Application System</li>
+                        <li>RP Event Management</li>
+                        <li>Community Rankings</li>
+                        <li>Automated Moderation</li>
+                        <li>Custom RP Commands</li>
+                    </ul>
+                    <div class="price">£2</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">Get This Bot</a>
+                </div>
+
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">🎁</div>
+                    <h3>Server Owner Special</h3>
+                    <p>Exclusive package for established server owners - get premium features at discounted rates with priority support.</p>
+                    <ul class="bot-features">
+                        <li>Multi-Server License</li>
+                        <li>50% Discount on All Bots</li>
+                        <li>Priority 24/7 Support</li>
+                        <li>Custom Feature Requests</li>
+                        <li>Free Monthly Updates</li>
+                        <li>Server Partnership Benefits</li>
+                    </ul>
+                    <div class="price">£4</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">Get Discount</a>
+                </div>
+
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">📋</div>
+                    <h3>Proven Track Record</h3>
+                    <p>Join 500+ successful FiveM & Roblox RP servers already using our bots. See our portfolio and client testimonials.</p>
+                    <ul class="bot-features">
+                        <li>500+ Active Servers</li>
+                        <li>1M+ Happy Users</li>
+                        <li>99.9% Uptime Guarantee</li>
+                        <li>Featured Server Showcase</li>
+                        <li>Success Stories & Reviews</li>
+                        <li>Industry Recognition</li>
+                    </ul>
+                    <div class="price">£4</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">View Portfolio</a>
+                </div>
+
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">⚡</div>
+                    <h3>Quick Setup Package</h3>
+                    <p>Get your RP server running in under 30 minutes with our express setup service and pre-configured bot templates.</p>
+                    <ul class="bot-features">
+                        <li>30-Minute Setup</li>
+                        <li>Pre-configured Templates</li>
+                        <li>Live Setup Assistance</li>
+                        <li>Server Integration Help</li>
+                        <li>Training & Documentation</li>
+                        <li>1-Month Free Support</li>
+                    </ul>
+                    <div class="price">£6</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">Quick Start</a>
+                </div>
+
+                <div class="bot-card fade-in">
+                    <div class="bot-avatar">🎨</div>
+                    <h3>Custom RP Bot</h3>
+                    <p>Fully custom FiveM or Roblox RP bot built specifically for your server's unique storyline, features, and community needs.</p>
+                    <ul class="bot-features">
+                        <li>100% Custom Development</li>
+                        <li>Your Server's Unique Features</li>
+                        <li>Full Source Code Included</li>
+                        <li>Unlimited Revisions</li>
+                        <li>Lifetime Updates</li>
+                        <li>Dedicated Developer</li>
+                    </ul>
+                    <div class="price">£5</div>
+                    <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="buy-button">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Join Our Discord Server</h2>
+            <p>Connect with the top FiveM and Roblox RP developers! Get instant support and custom quotes.</p>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://discord.gg/wZQQhJ7yZR" target="_blank" class="cta-button" style="font-size: 1.2rem; padding: 1.5rem 3rem;">
+                    🎮 Join Discord Server
+                </a>
+                <div style="margin-top: 2rem; color: #666; font-size: 1.1rem;">
+                    <p>🚗 FiveM server integration specialists</p>
+                    <p>🏢 Roblox RP community experts</p>
+                    <p>🎁 Exclusive discounts for server owners</p>
+                    <p>📋 Portfolio of successful RP servers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kirbs Bot's. All rights reserved. | FiveM & Roblox RP bots built with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form handling - Updated to remove form since we're using Discord
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Create a simple success message
+                const button = this.querySelector('button');
+                const originalText = button.textContent;
+                
+                button.textContent = 'Message Sent! ✓';
+                button.style.background = 'linear-gradient(45deg, #4ade80, #22c55e)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                    this.reset();
+                }, 2000);
+            });
+        }
+
+        // Add floating animation to bot cards
+        document.querySelectorAll('.bot-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('floating');
+        });
+
+        // Add some dynamic background effects
+        const hero = document.querySelector('.hero');
+        hero.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            hero.style.background = `linear-gradient(${x * 360}deg, 
+                hsl(${240 + y * 60}, 70%, 60%) 0%, 
+                hsl(${280 + x * 60}, 70%, 70%) 100%)`;
+        });
+    </script>
+
+    <style>
+        /* Additional animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating:nth-child(2n) {
+            animation-duration: 8s;
+        }
+
+        .floating:nth-child(3n) {
+            animation-duration: 7s;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "KirbsBot-studios-website",
+  "version": "1.0.0",
+  "description": "Premium FiveM and Roblox RP Discord bot website",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "discord",
+    "bots",
+    "fivem",
+    "roblox",
+    "rp",
+    "gaming"
+  ],
+  "author": "GameBot Studios",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "path": "^0.12.7",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
